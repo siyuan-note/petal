@@ -1162,6 +1162,8 @@ export namespace Config {
         ankiConnectLocalWithoutKey: boolean;
         /** 保存第三方卡片字段的打开的普通笔记本 ID，不支持加密笔记本 */
         ankiConnectNotebook: string;
+        /** 新建图片遮挡卡复习时是否显示其他遮挡区域，默认为 false。 */
+        showOtherImageMasks: boolean;
         /** 默认打开方式，0：弹窗，1：页签，2：右侧分屏，3：新窗口 */
         openMode: number;
         /**
