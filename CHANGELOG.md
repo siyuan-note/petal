@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* Document publish access for images and databases, and administrator-only access to save-path resolvers
 * [Declare the table height attribute constant](https://github.com/siyuan-note/siyuan/issues/21714)
 * Declare opt-in database mirror grouping in single-keyword block search
 * [Declare the default review masking preference for new image flashcards](https://github.com/siyuan-note/siyuan/issues/21733)
