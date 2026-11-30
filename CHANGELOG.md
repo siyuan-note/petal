@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* Declare opt-in database mirror grouping in single-keyword block search
 * [Declare the default review masking preference for new image flashcards](https://github.com/siyuan-note/siyuan/issues/21733)
 * Declare the editor option for displaying image titles above images
 * [Declare typed answers and explanation blocks for image masks](https://github.com/siyuan-note/siyuan/issues/21733)
