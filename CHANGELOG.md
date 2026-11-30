@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare the flashcard statistics dashboard and its review, stability, forecast, and retention data](https://github.com/siyuan-note/siyuan/issues/21804)
 * Document publish access for images and databases, and administrator-only access to save-path resolvers
 * [Declare the table height attribute constant](https://github.com/siyuan-note/siyuan/issues/21714)
 * Declare opt-in database mirror grouping in single-keyword block search
