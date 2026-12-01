@@ -60,6 +60,8 @@ export abstract class Constants {
 
     // custom
     public static readonly CUSTOM_SY_READONLY: string = "custom-sy-readonly";
+    public static readonly CUSTOM_SY_GLOBAL_PREFIX = "custom-sy-global-";
+    public static readonly CUSTOM_SY_GLOBAL_TYPES = "custom-sy-global-types";
     public static readonly CUSTOM_SY_AI_SOURCE: string = "custom-sy-ai-source";
     public static readonly CUSTOM_SY_EMBED_BREADCRUMB_PARENT_PATH: string = "custom-sy-embed-breadcrumb-parent-path";
     public static readonly CUSTOM_SY_RESTORE_DOC_POSITION: string = "custom-sy-restore-doc-position";
@@ -178,6 +180,7 @@ export abstract class Constants {
     public static readonly LOCAL_WINDOW_WORKSPACE = "local-window-workspace-";
     public static readonly LOCAL_PLUGINTOPUNPIN = "local-plugintopunpin";
     public static readonly LOCAL_FLASHCARD = "local-flashcard";
+    public static readonly LOCAL_FLASHCARD_RESUME = "local-flashcard-resume";
     public static readonly LOCAL_AGENT_PERMISSION_MODE = "local-agent-permission-mode";
     public static readonly LOCAL_FILEPOSITION = "local-fileposition";
     public static readonly LOCAL_FILESPATHS = "local-filespaths";
