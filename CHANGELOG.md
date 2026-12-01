@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Support notebook-scoped attribute reads and stable option IDs on detached database rows](https://github.com/siyuan-note/siyuan/issues/13121)
 * [Declare global attribute fields, inherited types, catalog revisions and database column references](https://github.com/siyuan-note/siyuan/issues/13121)
 * [Mirror the host storage key for resuming flashcard reviews](https://github.com/siyuan-note/siyuan/issues/21828)
 * [Document how settings transfers handle local directory paths](https://github.com/siyuan-note/siyuan/issues/21849)
