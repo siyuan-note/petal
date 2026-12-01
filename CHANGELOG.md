@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Document how settings transfers handle local directory paths](https://github.com/siyuan-note/siyuan/issues/21849)
 * [Declare the optional first-use appearance choice in onboarding state](https://github.com/siyuan-note/siyuan/issues/21843)
 * [Declare the preferred review deck for the flashcard toolbar](https://github.com/siyuan-note/siyuan/issues/21821)
 * [Declare the flashcard statistics dashboard and its review, stability, forecast, and retention data](https://github.com/siyuan-note/siyuan/issues/21804)
