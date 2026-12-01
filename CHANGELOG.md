@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare active-card statistics, creation counts and ratings by review stage](https://github.com/siyuan-note/siyuan/issues/21851)
 * [Document how settings transfers handle local directory paths](https://github.com/siyuan-note/siyuan/issues/21849)
 * [Declare the optional first-use appearance choice in onboarding state](https://github.com/siyuan-note/siyuan/issues/21843)
 * [Declare the preferred review deck for the flashcard toolbar](https://github.com/siyuan-note/siyuan/issues/21821)
