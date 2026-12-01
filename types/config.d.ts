@@ -80,6 +80,7 @@ export namespace Config {
          */
         logLevel: string;
         onboarding: {
+            chooseAppearance?: boolean;
             state: string;
             newUser: boolean;
             dismissed: boolean;
