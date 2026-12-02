@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare the preview and confirmation API for reviewing text marks together or individually](https://github.com/siyuan-note/siyuan/issues/21871)
 * [Declare unresolved conflicts in flashcard search results](https://github.com/siyuan-note/siyuan/issues/21861)
 * [Declare active-card statistics, creation counts and ratings by review stage](https://github.com/siyuan-note/siyuan/issues/21851)
 * [Document how settings transfers handle local directory paths](https://github.com/siyuan-note/siyuan/issues/21849)
