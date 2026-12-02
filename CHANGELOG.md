@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare active-card statistics, creation counts and ratings by review stage](https://github.com/siyuan-note/siyuan/issues/21851)
 * [Support notebook-scoped attribute reads and stable option IDs on detached database rows](https://github.com/siyuan-note/siyuan/issues/13121)
 * [Declare global attribute fields, inherited types, catalog revisions and database column references](https://github.com/siyuan-note/siyuan/issues/13121)
 * [Mirror the host storage key for resuming flashcard reviews](https://github.com/siyuan-note/siyuan/issues/21828)
