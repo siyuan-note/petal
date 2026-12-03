@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* Document publish-reader file and memo access and Markdown import source boundaries
+* [Declare the preview and confirmation API for reviewing text marks together or individually](https://github.com/siyuan-note/siyuan/issues/21871)
+* [Declare unresolved conflicts in flashcard search results](https://github.com/siyuan-note/siyuan/issues/21861)
 * [Declare active-card statistics, creation counts and ratings by review stage](https://github.com/siyuan-note/siyuan/issues/21851)
 * [Support notebook-scoped attribute reads and stable option IDs on detached database rows](https://github.com/siyuan-note/siyuan/issues/13121)
 * [Declare global attribute fields, inherited types, catalog revisions and database column references](https://github.com/siyuan-note/siyuan/issues/13121)
