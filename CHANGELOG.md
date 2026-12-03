@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Document rejection on plugin storage write and delete failures](https://github.com/siyuan-note/siyuan/issues/21891)
 * [Declare WebDAV sync directory listing for draft connection settings](https://github.com/siyuan-note/siyuan/issues/21878)
 * Document publish-reader file and memo access and Markdown import source boundaries
 * [Declare the preview and confirmation API for reviewing text marks together or individually](https://github.com/siyuan-note/siyuan/issues/21871)
