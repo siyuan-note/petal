@@ -803,6 +803,8 @@ export namespace Config {
          * Whether to enable single-click list item mark focus
          */
         listItemDotNumberClickFocus: boolean;
+        /** Shape for manually added mind map nodes. Supports theme (default), underline, rectangle and capsule. */
+        mindmapDefaultNodeShape: string;
         /**
          * Whether to enable the list logical reverse indentation scheme
          */
