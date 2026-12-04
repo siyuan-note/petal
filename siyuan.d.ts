@@ -1047,10 +1047,8 @@ export abstract class Plugin {
 
     /**
      * 写入 /data/storage/petal/ 插件私有目录中的文件；对象会序列化为 JSON，其他值作为文件内容写入。
-     * 写入回调会将传入值存入 data[storageName] 并兑现 Promise；回调本身不检查响应 code。
-     * 未设置请求失败回调，网络异常或内核负数错误码（如 -1、-3）可能使 Promise 持续等待；
-     * 调用方需要自行设置超时，不能仅依赖捕获拒绝来处理写入失败。
-     * @returns 内核响应 {code, msg, data}，调用方仍需检查 code，不能将兑现视为写入成功。
+     * 写入成功后将传入值存入 data[storageName]；请求或内核写入失败时拒绝，缓存保持不变。
+     * @returns 成功的内核响应 {code, msg, data}。
      * @throws 调用时插件实例已销毁为 410，只读或发布会话为 403，序列化或创建文件失败为 400；
      * 拒绝值均为 {code, msg, data: null}，生命周期检查优先于只读或发布会话检查。
      */
@@ -1058,10 +1056,9 @@ export abstract class Plugin {
 
     /**
      * 删除 /data/storage/petal/ 插件私有目录中的文件。
-     * 删除回调会清除当前实例的 data[storageName] 并兑现 Promise；回调本身不检查响应 code。
+     * 删除成功后清除当前实例的 data[storageName]；请求或内核删除失败时拒绝，缓存保持不变。
      * 不会直接清除其他前端实例的缓存，这些实例再次 loadData 时可能回退到旧内容。
-     * 未设置请求失败回调，网络异常或内核负数错误码可能使 Promise 持续等待，调用方需要自行设置超时。
-     * @returns 内核响应 {code, msg, data}，调用方仍需检查 code，不能将兑现视为删除成功。
+     * @returns 成功的内核响应 {code, msg, data}。
      * @throws 调用时插件实例已销毁为 410，只读或发布会话为 403，拒绝值为 {code, msg, data: null}；
      * 生命周期检查优先于只读或发布会话检查。
      */

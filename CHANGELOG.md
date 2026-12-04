@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+* Mirror the constants for fitting tables to page width and remembering the last mind map theme
+* Declare the desktop confirmation preference for opening local files with the system application
+* [Declare the shortcut for reviewing a document and its subdocuments](https://github.com/siyuan-note/siyuan/issues/21897)
+* [Declare the customizable Grouped cloze shortcut](https://github.com/siyuan-note/siyuan/issues/21906)
+* Declare the default shape preference for newly added mind map nodes
+* [Document rejection on plugin storage write and delete failures](https://github.com/siyuan-note/siyuan/issues/21891)
+* [Declare WebDAV sync directory listing for draft connection settings](https://github.com/siyuan-note/siyuan/issues/21878)
 * Document publish-reader file and memo access and Markdown import source boundaries
 * [Declare the preview and confirmation API for reviewing text marks together or individually](https://github.com/siyuan-note/siyuan/issues/21871)
 * [Declare unresolved conflicts in flashcard search results](https://github.com/siyuan-note/siyuan/issues/21861)
