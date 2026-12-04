@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare the customizable Grouped cloze shortcut](https://github.com/siyuan-note/siyuan/issues/21906)
 * Declare the default shape preference for newly added mind map nodes
 * [Document rejection on plugin storage write and delete failures](https://github.com/siyuan-note/siyuan/issues/21891)
 * [Declare WebDAV sync directory listing for draft connection settings](https://github.com/siyuan-note/siyuan/issues/21878)
