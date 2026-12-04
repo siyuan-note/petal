@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare the shortcut for reviewing a document and its subdocuments](https://github.com/siyuan-note/siyuan/issues/21897)
 * [Declare the customizable Grouped cloze shortcut](https://github.com/siyuan-note/siyuan/issues/21906)
 * Declare the default shape preference for newly added mind map nodes
 * [Document rejection on plugin storage write and delete failures](https://github.com/siyuan-note/siyuan/issues/21891)
