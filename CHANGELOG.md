@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* Document login session revocation and connection closure after a lock screen password change
 * Declare the desktop confirmation preference for opening local files with the system application
 * [Declare the shortcut for reviewing a document and its subdocuments](https://github.com/siyuan-note/siyuan/issues/21897)
 * [Declare the customizable Grouped cloze shortcut](https://github.com/siyuan-note/siyuan/issues/21906)
