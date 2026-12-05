@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* Document same-origin browser access for lock screen wallpapers
 * [Declare reinforcement session limits and ordering, retry-in-session ratings, and early short-term reviews](https://github.com/siyuan-note/siyuan/issues/21926)
 * Document login session revocation and connection closure after a lock screen password change
 * Declare the desktop confirmation preference for opening local files with the system application
