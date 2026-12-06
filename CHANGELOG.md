@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* Declare the title authorization returned by the first round of a direct managed DeepSeek Agent request
 * Declare the managed DeepSeek account, usage, billing, generation, and explicit send authorization contracts, including memory and workspace-bound model defaults
 * Declare the Alipay payment deadline on managed DeepSeek recharge bills
 * Mirror the table fit-width, flashcard resume, mind map theme, and relation sort preference constants
