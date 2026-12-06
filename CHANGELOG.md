@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* Document publish permissions for breadcrumb children, labels, and pagination
 * Document that managed AI recharge history lists credited orders
 * Declare direct managed DeepSeek requests and automation authorization without a preparation endpoint
 * Declare the title authorization returned by the first round of a direct managed DeepSeek Agent request
