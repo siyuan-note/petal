@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare default scheduler preset metadata and the initial daily limit indicator](https://github.com/siyuan-note/siyuan/issues/21941)
 * [Declare creation-time sorting for flashcard queries](https://github.com/siyuan-note/siyuan/issues/21888)
 * Document same-origin browser access for lock screen wallpapers
 * [Declare reinforcement session limits and ordering, retry-in-session ratings, and early short-term reviews](https://github.com/siyuan-note/siyuan/issues/21926)
