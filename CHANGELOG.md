@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* Declare the managed DeepSeek account, usage, billing, generation, and explicit send authorization contracts, including memory and workspace-bound model defaults
+* Declare the Alipay payment deadline on managed DeepSeek recharge bills
+* Mirror the table fit-width, flashcard resume, mind map theme, and relation sort preference constants
 * [Declare flashcard sorting by effective priority and optional matching card totals](https://github.com/siyuan-note/siyuan/issues/21944)
 * [Declare default scheduler preset metadata and the initial daily limit indicator](https://github.com/siyuan-note/siyuan/issues/21941)
 * [Declare creation-time sorting for flashcard queries](https://github.com/siyuan-note/siyuan/issues/21888)
