@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* Document that managed AI recharge history lists credited orders
 * Declare direct managed DeepSeek requests and automation authorization without a preparation endpoint
 * Declare the title authorization returned by the first round of a direct managed DeepSeek Agent request
 * Declare the managed DeepSeek account, usage, billing, generation, and explicit send authorization contracts, including memory and workspace-bound model defaults
