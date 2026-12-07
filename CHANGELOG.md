@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* Declare the optional input, output, and cached token counts in managed DeepSeek billing events
 * Document publish permissions for breadcrumb children, labels, and pagination
 * Document that managed AI recharge history lists credited orders
 * Declare direct managed DeepSeek requests and automation authorization without a preparation endpoint
