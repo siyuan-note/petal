@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare startup flashcard source marker lookup and migration status readiness](https://github.com/siyuan-note/siyuan/issues/21934)
 * [Declare how to preview and delete flashcard tags](https://github.com/siyuan-note/siyuan/issues/21972)
 * Declare the optional input, output, and cached token counts in managed DeepSeek billing events
 * Document publish permissions for breadcrumb children, labels, and pagination
