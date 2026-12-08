@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+* Declare the one-time browser handoff required to complete desktop OIDC sign-in
+
 * [Declare the Manage flashcards shortcut and review undo availability](https://github.com/siyuan-note/siyuan/issues/21980)
 * [Declare startup flashcard source marker lookup and migration status readiness](https://github.com/siyuan-note/siyuan/issues/21934)
 * [Declare how to preview and delete flashcard tags](https://github.com/siyuan-note/siyuan/issues/21972)
