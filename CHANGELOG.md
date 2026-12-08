@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare opt-in mobile bottom sheets for plugin dialogs, confirmations, and inputs](https://github.com/siyuan-note/siyuan/issues/21987)
 * Declare the one-time browser handoff required to complete desktop OIDC sign-in
 
 * [Declare the Manage flashcards shortcut and review undo availability](https://github.com/siyuan-note/siyuan/issues/21980)
