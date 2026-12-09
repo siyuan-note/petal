@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare ordered card snapshots for flashcard queries and review set previews](https://github.com/siyuan-note/siyuan/issues/21988)
 * [Declare opt-in mobile bottom sheets for plugin dialogs, confirmations, and inputs](https://github.com/siyuan-note/siyuan/issues/21987)
 * Declare the one-time browser handoff required to complete desktop OIDC sign-in
 
