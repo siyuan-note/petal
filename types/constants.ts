@@ -69,10 +69,10 @@ export abstract class Constants {
     public static readonly CUSTOM_SY_FULLWIDTH: string = "custom-sy-fullwidth";
     public static readonly CUSTOM_SY_TABLE_RICH: string = "custom-sy-table-rich";
     public static readonly CUSTOM_SY_TABLE_HEADER_ROW: string = "custom-sy-table-header-row";
-    public static readonly CUSTOM_SY_TABLE_FIT_WIDTH: string = "custom-sy-table-fit-width";
     public static readonly CUSTOM_SY_TABLE_HEADER_COLUMN: string = "custom-sy-table-header-column";
     public static readonly CUSTOM_SY_TABLE_PIN_COLUMN: string = "custom-sy-table-pin-column";
     public static readonly CUSTOM_SY_TABLE_HEIGHT: string = "custom-sy-table-height";
+    public static readonly CUSTOM_SY_TABLE_FIT_WIDTH: string = "custom-sy-table-fit-width";
     public static readonly CUSTOM_SY_AV_STATIC_TEXT: string = "custom-sy-av-s-text-";
     public static readonly CUSTOM_SY_LIVE_PHOTO: string = "custom-sy-live-photo";
     public static readonly CUSTOM_SY_LIVE_PHOTO_VIDEO: string = "custom-sy-live-photo-video";
@@ -183,6 +183,9 @@ export abstract class Constants {
     public static readonly LOCAL_FLASHCARD = "local-flashcard";
     public static readonly LOCAL_FLASHCARD_RESUME = "local-flashcard-resume";
     public static readonly LOCAL_AGENT_PERMISSION_MODE = "local-agent-permission-mode";
+    public static readonly LOCAL_BUILTIN_AI_REQUESTS = "local-builtin-ai-requests";
+    /** 内核写入的 Agent 待查请求日志。 */
+    public static readonly LOCAL_BUILTIN_AI_AGENT_REQUESTS = "local-builtin-ai-agent-requests";
     public static readonly LOCAL_FILEPOSITION = "local-fileposition";
     public static readonly LOCAL_FILESPATHS = "local-filespaths";
     public static readonly LOCAL_PINNED_DOC_TREE_STATE = "local-pinned-doc-tree-state";
@@ -966,6 +969,7 @@ export abstract class Constants {
     public static readonly LOCAL_EXPORTPATH: string;
     public static readonly LOCAL_CLOSED_TABS: string;
     public static readonly LOCAL_AV_CALENDAR_MODES: string;
+    public static readonly LOCAL_AV_RELATION_SORT_PREFIX: string;
     public static readonly LOCAL_TABS_READING: string;
     public static readonly DIALOG_AIPROVIDER: string;
     public static readonly DIALOG_AIMODEL: string;

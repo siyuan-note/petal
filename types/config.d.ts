@@ -175,6 +175,8 @@ export namespace Config {
         enabled: boolean;
         modelId: string;
         reasoningEffort: string;
+        /** 按量付费模型与当前账号的显式选择，后台处理单独授权。 */
+        builtinDefault?: IBuiltinAIDefault;
     }
 
     /** 网页服务独立于对话模型；省略配置时搜索使用 Exa、抓取使用直接请求。 */
@@ -207,6 +209,8 @@ export namespace Config {
          * 请求受管理员、只读和 AI 功能开关限制，最长两分钟，提供商配置的更短超时仍生效。
          */
         modelId: string;
+        /** 当前工作空间的付费模型默认选择，发送前仍须授权。 */
+        builtinDefault?: IBuiltinAIDefault;
         sessionTimeout: number;
         streamIdleTimeout: number;
         /** 确认等待秒数；负数回退 600，0 保留无限等待语义 */
@@ -243,11 +247,22 @@ export namespace Config {
      */
     export interface IEditing {
         modelId: string;
+        /** 当前工作空间的付费模型默认选择，发送前仍须授权。 */
+        builtinDefault?: IBuiltinAIDefault;
         /** 智能编辑的默认思考强度，空字符串使用模型默认值。 */
         reasoningEffort: string;
         maxHistoryMessages: number;
         temperature: number;
         maxCompletionTokens: number;
+    }
+
+    export interface IBuiltinAIDefault {
+        modelId: string;
+        userId: string;
+        cloudRegion: number;
+        workspaceDir: string;
+        deviceId: string;
+        statusVersion: number;
     }
 
     export interface IImageGeneration {
@@ -1054,6 +1069,8 @@ export namespace Config {
          * Whether to enable top-level notebook documents
          */
         boxDocEnabled: boolean;
+        /** 锁定后在文档树保留加密笔记本的解锁入口，默认关闭。 */
+        showLockedNotebooks: boolean;
         /**
          * Whether to use SVG icons as the default icons for notebooks and documents
          */
@@ -1596,6 +1613,8 @@ export namespace Config {
         graphView?: IKey;
         globalGraph?: IKey;
         riffCard?: IKey;
+        /** 打开管理闪卡，默认未绑定。 */
+        flashcardManageCards?: IKey;
         config?: IKey;
         dataHistory?: IKey;
         toggleWin?: IKey;

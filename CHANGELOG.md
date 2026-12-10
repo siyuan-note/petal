@@ -2,7 +2,29 @@
 
 ## Unreleased
 
-* Mirror the constants for fitting tables to page width and remembering the last mind map theme
+* [Declare database chart views, settings, and aggregated points](https://github.com/siyuan-note/siyuan/issues/21873)
+* Declare the setting that keeps locked encrypted notebooks visible in the document tree
+* [Declare ordered card snapshots for flashcard queries and review set previews](https://github.com/siyuan-note/siyuan/issues/21988)
+* [Declare opt-in mobile bottom sheets for plugin dialogs, confirmations, and inputs](https://github.com/siyuan-note/siyuan/issues/21987)
+* Declare the one-time browser handoff required to complete desktop OIDC sign-in
+
+* [Declare the Manage flashcards shortcut and review undo availability](https://github.com/siyuan-note/siyuan/issues/21980)
+* [Declare startup flashcard source marker lookup and migration status readiness](https://github.com/siyuan-note/siyuan/issues/21934)
+* [Declare how to preview and delete flashcard tags](https://github.com/siyuan-note/siyuan/issues/21972)
+* Declare the optional input, output, and cached token counts in managed DeepSeek billing events
+* Document publish permissions for breadcrumb children, labels, and pagination
+* Document that managed AI recharge history lists credited orders
+* Declare direct managed DeepSeek requests and automation authorization without a preparation endpoint
+* Declare the title authorization returned by the first round of a direct managed DeepSeek Agent request
+* Declare the managed DeepSeek account, usage, billing, generation, and explicit send authorization contracts, including memory and workspace-bound model defaults
+* Declare the Alipay payment deadline on managed DeepSeek recharge bills
+* Mirror the table fit-width, flashcard resume, mind map theme, and relation sort preference constants
+* [Declare flashcard sorting by effective priority and optional matching card totals](https://github.com/siyuan-note/siyuan/issues/21944)
+* [Declare default scheduler preset metadata and the initial daily limit indicator](https://github.com/siyuan-note/siyuan/issues/21941)
+* [Declare creation-time sorting for flashcard queries](https://github.com/siyuan-note/siyuan/issues/21888)
+* Document same-origin browser access for lock screen wallpapers
+* [Declare reinforcement session limits and ordering, retry-in-session ratings, and early short-term reviews](https://github.com/siyuan-note/siyuan/issues/21926)
+* Document login session revocation and connection closure after a lock screen password change
 * Declare the desktop confirmation preference for opening local files with the system application
 * [Declare the shortcut for reviewing a document and its subdocuments](https://github.com/siyuan-note/siyuan/issues/21897)
 * [Declare the customizable Grouped cloze shortcut](https://github.com/siyuan-note/siyuan/issues/21906)

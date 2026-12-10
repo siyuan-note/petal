@@ -450,6 +450,31 @@ export interface ICardData {
 
 export function adaptHotkey(hotkey: string): string
 
+export type DialogCloseReason = "confirm" | "cancel" | "scrim" | "drag" | "back" | "escape" | "programmatic";
+
+export interface MobileSheetOptions {
+    /** 初次打开时展开至可用高度，默认按内容和共享高度上限布局。 */
+    initiallyExpanded?: boolean;
+    /** 仅在移动端抽屉关闭前调用。返回或兑现为 false，或抛出错误时保留抽屉。 */
+    beforeClose?: (reason: DialogCloseReason) => boolean | Promise<boolean>;
+}
+
+/**
+ * 打开确认框。移动端传入 mobileSheet: true 或配置对象时使用底部抽屉。
+ * 等待 confirm 完成后关闭；返回 false 或抛出错误时保留确认框。
+ */
+export function confirm(options: {
+    title: string,
+    text: string,
+    confirm?: (dialog?: Dialog) => boolean | void | Promise<boolean | void>,
+    cancel?: (dialog: Dialog) => void,
+    isDelete?: boolean,
+    extraAction?: {label: string, callback: () => void},
+    confirmLabel?: string,
+    cancelLabel?: string,
+    mobileSheet?: boolean | MobileSheetOptions,
+}): Dialog;
+
 /**
  * 即使 title 和 text 均为空，仍会打开对话框；用户确认后才调用 confirmCallback。
  * 等待 confirmCallback 完成后关闭对话框；回调返回 false 或抛出错误时保持打开。
@@ -1215,16 +1240,12 @@ export interface EventBus {
     >(type: K, detail?: D): boolean;
 }
 
-/**
- * 打开单输入框对话框，支持 Enter 确认和 Escape 关闭。
- * 确认时不自动关闭，由 onConfirm 处理校验、提交并调用 dialog.destroy()。
- */
-export function openInputDialog(options: {
+type InputDialogOptions = {
     title: string,
     value: string,
     /** 输入框上方的纯文本标签。 */
     label?: string,
-    /** 默认桌面端 520px，移动端 92vw。 */
+    /** 普通对话框默认桌面端 520px，移动端 92vw。 */
     width?: string,
     positionId?: string,
     maxLength?: number,
@@ -1251,9 +1272,21 @@ export function openInputDialog(options: {
     }[],
     /** 设置为 false 时，由调用方处理输入框键盘事件。 */
     bindInput?: boolean,
-    onConfirm: (value: string, dialog: Dialog) => void,
     destroyCallback?: (options?: IObject) => void,
-}): Dialog;
+} & (
+    (({mobileSheet?: boolean | MobileSheetOptions, awaitConfirm?: false} |
+        {mobileSheet?: false, awaitConfirm?: boolean}) & {onConfirm: (value: string, dialog: Dialog) => void}) |
+    {mobileSheet: boolean | MobileSheetOptions, awaitConfirm: boolean,
+        onConfirm: (value: string, dialog: Dialog) => boolean | void | Promise<boolean | void>}
+);
+
+/**
+ * 打开单输入框对话框，支持 Enter 确认和 Escape 关闭。
+ * 移动端传入 mobileSheet: true 或配置对象时使用底部抽屉。
+ * 默认由 onConfirm 调用 dialog.destroy()。启用 mobileSheet 后可传入 awaitConfirm: true，
+ * 等待 onConfirm 完成并仅在返回 true 时自动关闭，桌面端的普通对话框也沿用此提交方式。
+ */
+export function openInputDialog(options: InputDialogOptions): Dialog;
 
 export class Dialog {
 
@@ -1289,6 +1322,15 @@ export class Dialog {
      */
     bindInput(inputElement: HTMLInputElement | HTMLTextAreaElement, enterEvent?: () => void, bindEnter?: boolean): void;
 }
+
+/**
+ * 在移动端打开自定义内容的底部抽屉，桌面端以相同的 Dialog 配置打开普通对话框。
+ * 移动端使用抽屉尺寸，忽略 width、height 和 positionId。将 .b3-button 按钮直接放入
+ * .b3-dialog__action 可应用抽屉的触控按钮尺寸和布局。
+ */
+export function openMobileSheetDialog(options: ConstructorParameters<typeof Dialog>[0] & {
+    mobileSheet?: MobileSheetOptions,
+}): Dialog;
 
 export class Menu {
     /**

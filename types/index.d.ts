@@ -48,7 +48,7 @@ type TDockPosition = "Left" | "Right" | "Bottom"
 type TBazaarType = "templates" | "icons" | "widgets" | "themes" | "plugins"
 type TRecentDocsSort = "viewedAt" | "closedAt" | "openAt" | "updated"
 type TPublishAccessLevel = "public" | "protected" | "hidden" | "private" | "forbidden"
-type TAVView = "table" | "list" | "gallery" | "kanban" | "calendar";
+type TAVView = "table" | "list" | "gallery" | "kanban" | "calendar" | "chart";
 export type TAVAlign = "" | "left" | "center" | "right"
 export type TAVFilterOperator = import("./av").AVFilterOperator;
 export type TAVCol = import("./av").AVKeyType;
@@ -482,6 +482,10 @@ interface IAVCalendarRange {
 
 // 表格、列表和日历共用行列结构，布局由 viewType 区分。
 interface IAVTable extends IAVView {
+    /** 图表视图持久化字段 ID，缺失或类型变化时保留绑定以支持撤销。 */
+    chart?: import("./api").AVChartSettings;
+    /** 按视图筛选及访问范围聚合全部记录，独立于分页。图表视图不返回源行。 */
+    chartPoints?: Array<import("./api").AVChartPoint>;
     /** 仅日历布局返回的持久化字段设置。 */
     calendar?: IAVCalendarSettings;
     /** 回显本次请求的日期范围，省略范围的请求不返回此字段。 */
