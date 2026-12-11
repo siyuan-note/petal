@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+* [Declare the optional calendar end date field](https://github.com/siyuan-note/siyuan/issues/22038)
+* [Synchronize declarations for existing database chart views](https://github.com/siyuan-note/siyuan/issues/21873)
 * Document partial flashcard deck summaries and declare the filter for listing conflicts in one review set
 * Declare the setting that keeps locked encrypted notebooks visible in the document tree
 * [Declare ordered card snapshots for flashcard queries and review set previews](https://github.com/siyuan-note/siyuan/issues/21988)

@@ -48,7 +48,7 @@ type TDockPosition = "Left" | "Right" | "Bottom"
 type TBazaarType = "templates" | "icons" | "widgets" | "themes" | "plugins"
 type TRecentDocsSort = "viewedAt" | "closedAt" | "openAt" | "updated"
 type TPublishAccessLevel = "public" | "protected" | "hidden" | "private" | "forbidden"
-type TAVView = "table" | "list" | "gallery" | "kanban" | "calendar";
+type TAVView = "table" | "list" | "gallery" | "kanban" | "calendar" | "chart";
 export type TAVAlign = "" | "left" | "center" | "right"
 export type TAVFilterOperator = import("./av").AVFilterOperator;
 export type TAVCol = import("./av").AVKeyType;
@@ -451,6 +451,12 @@ interface IAVCalendarSettings {
      * 系统时间源或带显示模板的日期字段拒绝指定 calendarDate；省略或传 null 时沿用常规创建流程。
      */
     dateKeyID: string;
+    /**
+     * 可选结束字段。省略、空字符串或同一个字段时沿用开始字段单元格中的区间。
+     * 选择不同字段后分别取两列的主日期。只填写一列时在该日期显示条目。
+     * 结束字段失效时保留绑定，按开始字段的主日期显示。
+     */
+    endDateKeyID?: string;
     /** 可选单选字段，使用已有选项颜色；空字符串表示不使用字段颜色。 */
     colorKeyID: string;
     /** 一周起始日，0 为星期日，1 为星期一，依次至 6 为星期六。 */
@@ -481,7 +487,19 @@ interface IAVCalendarRange {
 }
 
 // 表格、列表和日历共用行列结构，布局由 viewType 区分。
+interface IAVChartSettings {
+    type: "bar" | "line" | "pie";
+    groupKeyID: string;
+    dateUnit: "day" | "month" | "year";
+    aggregate: "count" | "sum" | "average";
+    numberKeyID: string;
+}
+
 interface IAVTable extends IAVView {
+    /** 图表视图持久化字段 ID，缺失或类型变化时保留绑定以支持撤销。 */
+    chart?: IAVChartSettings;
+    /** 按视图筛选及访问范围聚合全部记录，独立于分页。图表视图不返回源行。 */
+    chartPoints?: Array<{name: string; value: number; samples?: number}>;
     /** 仅日历布局返回的持久化字段设置。 */
     calendar?: IAVCalendarSettings;
     /** 回显本次请求的日期范围，省略范围的请求不返回此字段。 */
