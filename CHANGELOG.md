@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare the expanded backlink and mention text size setting](https://github.com/siyuan-note/siyuan/issues/22048)
 * Document merging identical flashcard reference revisions when the source block is unavailable
 * [Declare the optional calendar end date field](https://github.com/siyuan-note/siyuan/issues/22038)
 * [Synchronize declarations for existing database chart views](https://github.com/siyuan-note/siyuan/issues/21873)

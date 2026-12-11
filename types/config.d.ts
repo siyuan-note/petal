@@ -877,6 +877,8 @@ export namespace Config {
          * 是否在文档底部显示反向链接
          */
         backlinkShowBottom: boolean;
+        /** 反链和提及展开正文的像素字号，0 沿用默认字号 */
+        backlinkFontSize: number;
         /**
          * 是否在文档顶部显示数据库属性
          */
