@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* Document that flashcard review set conflicts appear before other conflict groups
 * [Declare the expanded backlink and mention text size setting](https://github.com/siyuan-note/siyuan/issues/22048)
 * Document merging identical flashcard reference revisions when the source block is unavailable
 * [Declare the optional calendar end date field](https://github.com/siyuan-note/siyuan/issues/22038)
