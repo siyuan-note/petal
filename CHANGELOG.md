@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare the option to hide linked entries in related view candidates](https://github.com/siyuan-note/siyuan/issues/22060)
 * Document that flashcard review set conflicts appear before other conflict groups
 * [Declare the expanded backlink and mention text size setting](https://github.com/siyuan-note/siyuan/issues/22048)
 * Document merging identical flashcard reference revisions when the source block is unavailable
