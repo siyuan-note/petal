@@ -724,6 +724,8 @@ export namespace Config {
         displayImgTitleAbove: boolean;
         /** 全局在图片标题下显示提示文本，默认关闭，不写入文档属性 */
         displayImgAlt: boolean;
+        /** 新上传图片默认最大宽度，按编辑器宽度的百分比计，默认 50，0 表示不限制 */
+        uploadImgMaxWidthPercent: number;
         /**
          * Default state of database attributes
          * - `0`: Expanded
