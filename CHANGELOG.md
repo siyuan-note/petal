@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare the database search option to exclude databases already bound to the selected blocks](https://github.com/siyuan-note/siyuan/issues/22061)
 * [Declare the option to hide linked entries in related view candidates](https://github.com/siyuan-note/siyuan/issues/22060)
 * Document that flashcard review set conflicts appear before other conflict groups
 * [Declare the expanded backlink and mention text size setting](https://github.com/siyuan-note/siyuan/issues/22048)
