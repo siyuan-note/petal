@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare spaced review ordering and separate document tree order preferences for spaced review and reinforcement practice](https://github.com/siyuan-note/siyuan/issues/22090)
 * Declare optional context blocks for creating, updating and previewing grouped whole-block cloze flashcards
 * [Declare the default maximum width for newly uploaded images](https://github.com/siyuan-note/siyuan/issues/22062)
 * [Declare the database search option to exclude databases already bound to the selected blocks](https://github.com/siyuan-note/siyuan/issues/22061)
