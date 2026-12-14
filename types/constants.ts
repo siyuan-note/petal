@@ -516,6 +516,7 @@ export abstract class Constants {
             graphView: {default: altNumber + "8", custom: altNumber + "8"},
             globalGraph: {default: altNumber + "9", custom: altNumber + "9"},
             riffCard: {default: altNumber + "0", custom: altNumber + "0"},
+            flashcardResumePreviousReview: {default: "", custom: ""},
             config: {default: "⌥P", custom: "⌥P"},
             dataHistory: {default: "⌥H", custom: "⌥H"},
             toggleWin: {default: "⌥M", custom: "⌥M"},
