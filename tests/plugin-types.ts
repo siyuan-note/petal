@@ -303,6 +303,10 @@ const invalidSubItemsConfig: TransactionOperationRequest = {action: "setAttrView
 declare const nestedResponse: AVRenderData;
 const pluginDatabase: IAV = nestedResponse;
 const nestedDisplay: "flat" | "nested" | undefined = pluginDatabase.views[0].subItemsDisplay;
+const rootsOnly: boolean | undefined = pluginDatabase.views[0].subItemsFilterRootsOnly;
+const rootFilter: TransactionOperationRequest = {action: "setAttrViewSubItemsFilterRootsOnly", avID: "av", viewID: "view", data: false};
+// @ts-expect-error 筛选范围只接受布尔值。
+const invalidRootFilter: TransactionOperationRequest = {action: "setAttrViewSubItemsFilterRootsOnly", data: "true"};
 const ancestorIDs: string[] | undefined = pluginDatabase.target?.ancestorIDs;
 const nestedStatuses: APIPOSTRoutes["/api/av/getAttributeViewItemStatuses"]["request"] = {
     id: "av", itemIDs: ["child"], nested: {},
