@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare the option to preserve missing card sources when importing Anki packages in batches](https://github.com/siyuan-note/siyuan/issues/22115)
 * [Declare top-level filtering in nested database views](https://github.com/siyuan-note/siyuan/issues/22110)
 * [Declare optional deck membership IDs for flashcard queries and deck previews](https://github.com/siyuan-note/siyuan/issues/22106)
 * [Declare the shortcut for resuming the last unfinished flashcard review](https://github.com/siyuan-note/siyuan/issues/22102)
