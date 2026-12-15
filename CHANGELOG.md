@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare the options to follow the system language and set text direction from the interface language](https://github.com/siyuan-note/siyuan/pull/22117)
 * [Document how HTML clipboard conversion separates display math from surrounding text](https://github.com/siyuan-note/siyuan/issues/21023)
 * [Declare the option to preserve missing card sources when importing Anki packages in batches](https://github.com/siyuan-note/siyuan/issues/22115)
 * [Declare top-level filtering in nested database views](https://github.com/siyuan-note/siyuan/issues/22110)
