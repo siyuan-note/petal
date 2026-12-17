@@ -2,7 +2,25 @@
 
 ## Unreleased
 
-* [Declare database chart views, settings, and aggregated points](https://github.com/siyuan-note/siyuan/issues/21873)
+* [Declare the sync result for pending cloud confirmation](https://github.com/siyuan-note/siyuan/issues/22040)
+* [Identify retained sub-items that do not match a nested view’s filters](https://github.com/siyuan-note/siyuan/issues/22110)
+* [Declare the options to follow the system language and set text direction from the interface language](https://github.com/siyuan-note/siyuan/pull/22117)
+* [Document how HTML clipboard conversion separates display math from surrounding text](https://github.com/siyuan-note/siyuan/issues/21023)
+* [Declare the option to preserve missing card sources when importing Anki packages in batches](https://github.com/siyuan-note/siyuan/issues/22115)
+* [Declare top-level filtering in nested database views](https://github.com/siyuan-note/siyuan/issues/22110)
+* [Declare optional deck membership IDs for flashcard queries and deck previews](https://github.com/siyuan-note/siyuan/issues/22106)
+* [Declare the shortcut for resuming the last unfinished flashcard review](https://github.com/siyuan-note/siyuan/issues/22102)
+* [Declare spaced review ordering and separate document tree order preferences for spaced review and reinforcement practice](https://github.com/siyuan-note/siyuan/issues/22090)
+* Declare optional context blocks for creating, updating and previewing grouped whole-block cloze flashcards
+* [Declare the default maximum width for newly uploaded images](https://github.com/siyuan-note/siyuan/issues/22062)
+* [Declare the database search option to exclude databases already bound to the selected blocks](https://github.com/siyuan-note/siyuan/issues/22061)
+* [Declare the option to hide linked entries in related view candidates](https://github.com/siyuan-note/siyuan/issues/22060)
+* Document that flashcard review set conflicts appear before other conflict groups
+* [Declare the expanded backlink and mention text size setting](https://github.com/siyuan-note/siyuan/issues/22048)
+* Document merging identical flashcard reference revisions when the source block is unavailable
+* [Declare the optional calendar end date field](https://github.com/siyuan-note/siyuan/issues/22038)
+* [Synchronize declarations for existing database chart views](https://github.com/siyuan-note/siyuan/issues/21873)
+* Document partial flashcard deck summaries and declare the filter for listing conflicts in one review set
 * Declare the setting that keeps locked encrypted notebooks visible in the document tree
 * [Declare ordered card snapshots for flashcard queries and review set previews](https://github.com/siyuan-note/siyuan/issues/21988)
 * [Declare opt-in mobile bottom sheets for plugin dialogs, confirmations, and inputs](https://github.com/siyuan-note/siyuan/issues/21987)
