@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare the editor preference for completing bracketed references to missing documents](https://github.com/siyuan-note/siyuan/issues/22165)
 * [Document read-only Cloud MCP revocation and offline delivery](https://github.com/siyuan-note/siyuan/issues/22167)
 * [Declare SiYuan Cloud MCP status, device approval and revocation](https://github.com/siyuan-note/siyuan/issues/22167)
 * [Describe batched pre-reference suggestions, source context and cross-notebook resolution](https://github.com/siyuan-note/siyuan/issues/22165)
