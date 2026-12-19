@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Describe batched pre-reference suggestions, source context and cross-notebook resolution](https://github.com/siyuan-note/siyuan/issues/22165)
 * [Declare block pre-reference lookup, insertion, and resolution](https://github.com/siyuan-note/siyuan/issues/22165)
 
 * [Add Swedish to the interface languages and help paths](https://github.com/siyuan-note/siyuan/pull/22153)
