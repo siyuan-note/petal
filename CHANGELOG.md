@@ -2,8 +2,6 @@
 
 ## Unreleased
 
-* [Declare block pre-reference lookup, insertion, and resolution](https://github.com/siyuan-note/siyuan/issues/22165)
-
 * [Add Swedish to the interface languages and help paths](https://github.com/siyuan-note/siyuan/pull/22153)
 * [Identify retained sub-items that do not match a nested view’s filters](https://github.com/siyuan-note/siyuan/issues/22110)
 * [Declare the options to follow the system language and set text direction from the interface language](https://github.com/siyuan-note/siyuan/pull/22117)
