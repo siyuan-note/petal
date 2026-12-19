@@ -541,6 +541,7 @@ export namespace Config {
         | "ru"
         | "sk"
         | "sr"
+        | "sv"
         | "tr"
         | "uk"
         | "th"
