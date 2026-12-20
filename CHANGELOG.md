@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare shortcuts for managing the current flashcard during review](https://github.com/siyuan-note/siyuan/issues/22175)
 * [Declare the mobile workspace selection preference for startup](https://github.com/siyuan-note/siyuan/issues/22076)
 * [Add Swedish to the interface languages and help paths](https://github.com/siyuan-note/siyuan/pull/22153)
 * [Identify retained sub-items that do not match a nested view’s filters](https://github.com/siyuan-note/siyuan/issues/22110)
