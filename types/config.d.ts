@@ -1123,6 +1123,10 @@ export namespace Config {
         closeWindowOnLastTabClosed: boolean;
         /** Restore the saved reading position on ordinary document reopening (default true); explicit navigation and tab restoration retain their targets. */
         restoreDocPosition: boolean;
+        /** Keep pinned documents in a separate scrolling area on desktop. Defaults to true. */
+        fixedPinnedDocs: boolean;
+        /** Keep pinned documents in a separate scrolling area on mobile. Defaults to true. */
+        mobileFixedPinnedDocs: boolean;
         /**
          * The storage path of the new document created using block references
          */
