@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare the last confirmed document tree review mode](https://github.com/siyuan-note/siyuan/issues/22176)
 * [Declare the sync result for pending cloud confirmation](https://github.com/siyuan-note/siyuan/issues/22040)
 * [Declare shortcuts for managing the current flashcard during review](https://github.com/siyuan-note/siyuan/issues/22175)
 * [Declare the mobile workspace selection preference for startup](https://github.com/siyuan-note/siyuan/issues/22076)
