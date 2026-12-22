@@ -1094,11 +1094,31 @@ export abstract class Plugin {
     getOpenedTab(): { [key: string]: Custom[] };
 
     /**
+     * 为当前窗口内本插件的自定义页签新增一条导航记录，并清空前进历史。
+     * state 为 JSON 值，每次写入和恢复均使用独立快照。记录仅在当前窗口内存中保留。
+     * 页签关闭或被替换、插件停用后跳过原记录。如需保留来源页签，可用 openTab({app, doc, removeCurrentTab: false})。
+     * @returns 写入成功返回 true。移动端、独立设置窗口、页签不可用、正在恢复该页签或状态无法序列化时返回 false。
+     */
+    pushNavigationHistory(options: {tabId: string, state: JSONValue}): boolean;
+
+    /**
+     * 用完整的 JSON 快照替换当前导航记录，保留前进历史。不会触发 onHistoryRestore。
+     * @returns 成功返回 true。除 pushNavigationHistory 的失败条件外，导航尚未完成或当前记录不属于该页签时也返回 false。
+     */
+    replaceNavigationHistory(options: {tabId: string, state: JSONValue}): boolean;
+
+    /**
      * Must be executed before the synchronous function.
      * @returns 页签模型工厂；移动端不支持自定义页签，插件已卸载或运行在独立设置窗口中时也返回 undefined。
      */
     addTab(options: {
         type: string,
+        /**
+         * 前进或后退时，思源先激活原页签，再以该页签的 Custom 实例调用此回调并等待其完成。
+         * 未注册回调时仅激活页签。抛出异常或返回拒绝的 Promise 时跳过该记录。
+         * 普通页签切换、添加和替换记录均不触发回调。插件自行决定何时记录导航状态。
+         */
+        onHistoryRestore?: (this: Custom, state: JSONValue, direction: "back" | "forward") => void | Promise<void>,
         destroy?: (this: Custom) => void,
         beforeDestroy?: (this: Custom) => void,
         resize?: (this: Custom) => void,
