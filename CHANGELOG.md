@@ -2,7 +2,17 @@
 
 ## Unreleased
 
+* [Allow automation actions to opt in to updating icons on bound documents and blocks](https://github.com/siyuan-note/siyuan/issues/22212)
+* [Support setting and clearing primary key icons on unbound database entries in automation actions](https://github.com/siyuan-note/siyuan/issues/22212)
+* [Support back and forward navigation in open custom plugin tabs](https://github.com/siyuan-note/siyuan/issues/22202)
+* [Declare optional source locations for document reference and image counts](https://github.com/siyuan-note/siyuan/issues/22203)
+* [Declare separate desktop and mobile preferences for fixing the pinned document section](https://github.com/siyuan-note/siyuan/issues/22183)
+* [Declare the shortcut to lock all encrypted notebooks](https://github.com/siyuan-note/siyuan/issues/22181)
+* [Declare the last confirmed document tree review mode](https://github.com/siyuan-note/siyuan/issues/22176)
 * [Declare the sync result for pending cloud confirmation](https://github.com/siyuan-note/siyuan/issues/22040)
+* [Declare shortcuts for managing the current flashcard during review](https://github.com/siyuan-note/siyuan/issues/22175)
+* [Declare the mobile workspace selection preference for startup](https://github.com/siyuan-note/siyuan/issues/22076)
+* [Add Swedish to the interface languages and help paths](https://github.com/siyuan-note/siyuan/pull/22153)
 * [Identify retained sub-items that do not match a nested view’s filters](https://github.com/siyuan-note/siyuan/issues/22110)
 * [Declare the options to follow the system language and set text direction from the interface language](https://github.com/siyuan-note/siyuan/pull/22117)
 * [Document how HTML clipboard conversion separates display math from surrounding text](https://github.com/siyuan-note/siyuan/issues/21023)

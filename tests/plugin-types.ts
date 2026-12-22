@@ -11,6 +11,25 @@ const invalidBatchTagPreview: APIPOSTRoutes["/api/tag/previewTagRemoval"]["reque
 // @ts-expect-error 批量标签不接受数值条目。
 const invalidBatchTagRemoval: APIPOSTRoutes["/api/tag/removeTagWithCollections"]["request"] = {labels: [1], collections: []};
 
+declare const historyPlugin: Plugin;
+historyPlugin.addTab({
+    type: "search",
+    init(custom) {
+        const pushed: boolean = historyPlugin.pushNavigationHistory({tabId: custom.tab.id, state: {query: "a", scroll: 0}});
+        const replaced: boolean = historyPlugin.replaceNavigationHistory({tabId: this.tab.id, state: "/results"});
+        void pushed; void replaced;
+    },
+    async onHistoryRestore(state, direction) {
+        const step: "back" | "forward" = direction;
+        const id: string = this.tab.id;
+        void state; void step; void id;
+    },
+});
+// @ts-expect-error 导航状态只能包含 JSON 值。
+historyPlugin.pushNavigationHistory({tabId: "tab", state: {callback: () => {}}});
+// @ts-expect-error 替换导航状态必须明确指定页签实例。
+historyPlugin.replaceNavigationHistory({state: "route"});
+
 declare const datePickerPlugin: Plugin;
 declare const datePickerOwner: HTMLElement;
 const datePicker = openDatePicker({type: "datetime-local", value: "2026-11-11T09:00", min: "2026-01-01T00:00",
