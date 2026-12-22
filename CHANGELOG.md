@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+* [Declare the pre-reference dock, grouped counts and explicit binding to existing blocks](https://github.com/siyuan-note/siyuan/issues/22165)
+* [Declare the sync result for a new snapshot awaiting cloud confirmation](https://github.com/siyuan-note/siyuan/issues/22040)
+* [Declare the editor preference for completing bracketed references to missing documents](https://github.com/siyuan-note/siyuan/issues/22165)
+* [Document read-only Cloud MCP revocation and offline delivery](https://github.com/siyuan-note/siyuan/issues/22167)
+* [Declare SiYuan Cloud MCP status, device approval and revocation](https://github.com/siyuan-note/siyuan/issues/22167)
+* [Describe batched pre-reference suggestions, source context and cross-notebook resolution](https://github.com/siyuan-note/siyuan/issues/22165)
+* [Declare block pre-reference lookup, insertion, and resolution](https://github.com/siyuan-note/siyuan/issues/22165)
 * [Allow automation actions to opt in to updating icons on bound documents and blocks](https://github.com/siyuan-note/siyuan/issues/22212)
 * [Support setting and clearing primary key icons on unbound database entries in automation actions](https://github.com/siyuan-note/siyuan/issues/22212)
 * [Support back and forward navigation in open custom plugin tabs](https://github.com/siyuan-note/siyuan/issues/22202)
@@ -9,7 +16,6 @@
 * [Declare separate desktop and mobile preferences for fixing the pinned document section](https://github.com/siyuan-note/siyuan/issues/22183)
 * [Declare the shortcut to lock all encrypted notebooks](https://github.com/siyuan-note/siyuan/issues/22181)
 * [Declare the last confirmed document tree review mode](https://github.com/siyuan-note/siyuan/issues/22176)
-* [Declare the sync result for pending cloud confirmation](https://github.com/siyuan-note/siyuan/issues/22040)
 * [Declare shortcuts for managing the current flashcard during review](https://github.com/siyuan-note/siyuan/issues/22175)
 * [Declare the mobile workspace selection preference for startup](https://github.com/siyuan-note/siyuan/issues/22076)
 * [Add Swedish to the interface languages and help paths](https://github.com/siyuan-note/siyuan/pull/22153)
