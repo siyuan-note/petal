@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Support setting and clearing primary key icons on unbound database entries in automation actions](https://github.com/siyuan-note/siyuan/issues/22212)
 * [Support back and forward navigation in open custom plugin tabs](https://github.com/siyuan-note/siyuan/issues/22202)
 * [Declare optional source locations for document reference and image counts](https://github.com/siyuan-note/siyuan/issues/22203)
 * [Declare separate desktop and mobile preferences for fixing the pinned document section](https://github.com/siyuan-note/siyuan/issues/22183)
