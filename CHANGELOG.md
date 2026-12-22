@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Allow automation actions to opt in to updating icons on bound documents and blocks](https://github.com/siyuan-note/siyuan/issues/22212)
 * [Support setting and clearing primary key icons on unbound database entries in automation actions](https://github.com/siyuan-note/siyuan/issues/22212)
 * [Support back and forward navigation in open custom plugin tabs](https://github.com/siyuan-note/siyuan/issues/22202)
 * [Declare optional source locations for document reference and image counts](https://github.com/siyuan-note/siyuan/issues/22203)
