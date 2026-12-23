@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare Agent browser call claims and the last committed operation ID](https://github.com/siyuan-note/siyuan/issues/22219)
 * [Declare background Agent runs, live subscriptions and cancellation](https://github.com/siyuan-note/siyuan/issues/22219)
 * [Declare the pre-reference dock, grouped counts and explicit binding to existing blocks](https://github.com/siyuan-note/siyuan/issues/22165)
 * [Declare the sync result for a new snapshot awaiting cloud confirmation](https://github.com/siyuan-note/siyuan/issues/22040)
