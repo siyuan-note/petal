@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* Declare batch deletion of agent sessions and per-session outcomes
 * Report when conflicts block a flashcard session or a migrated daily limit is used pending resolution
 * [Allow automation actions to opt in to updating icons on bound documents and blocks](https://github.com/siyuan-note/siyuan/issues/22212)
 * [Support setting and clearing primary key icons on unbound database entries in automation actions](https://github.com/siyuan-note/siyuan/issues/22212)
