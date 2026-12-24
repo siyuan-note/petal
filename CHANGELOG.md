@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v1.3.1 2026-12-25
+
 * Declare batch deletion of agent sessions and per-session outcomes
 * Report when conflicts block a flashcard session or a migrated daily limit is used pending resolution
 * [Allow automation actions to opt in to updating icons on bound documents and blocks](https://github.com/siyuan-note/siyuan/issues/22212)
@@ -37,7 +39,6 @@
 * [Declare ordered card snapshots for flashcard queries and review set previews](https://github.com/siyuan-note/siyuan/issues/21988)
 * [Declare opt-in mobile bottom sheets for plugin dialogs, confirmations, and inputs](https://github.com/siyuan-note/siyuan/issues/21987)
 * Declare the one-time browser handoff required to complete desktop OIDC sign-in
-
 * [Declare the Manage flashcards shortcut and review undo availability](https://github.com/siyuan-note/siyuan/issues/21980)
 * [Declare startup flashcard source marker lookup and migration status readiness](https://github.com/siyuan-note/siyuan/issues/21934)
 * [Declare how to preview and delete flashcard tags](https://github.com/siyuan-note/siyuan/issues/21972)
