@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare per-model Agent compaction thresholds and the effective threshold in usage and sessions](https://github.com/siyuan-note/siyuan/issues/22267)
 * [Declare tag rename safeguards and scoped pre-reference resolution](https://github.com/siyuan-note/siyuan/issues/22254)
 * [Declare flashcard source markers for grouping consecutive paragraphs](https://github.com/siyuan-note/siyuan/issues/22251)
 * [Declare tag click preferences, tag references, backlink filters and rename previews](https://github.com/siyuan-note/siyuan/issues/22254)
