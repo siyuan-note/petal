@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare flashcard source markers for grouping consecutive paragraphs](https://github.com/siyuan-note/siyuan/issues/22251)
 * [Declare tag click preferences, tag references, backlink filters and rename previews](https://github.com/siyuan-note/siyuan/issues/22254)
 * [Declare the flashcard review rating button size preference](https://github.com/siyuan-note/siyuan/issues/22156)
 * [Declare Agent browser call claims and the last committed operation ID](https://github.com/siyuan-note/siyuan/issues/22219)
