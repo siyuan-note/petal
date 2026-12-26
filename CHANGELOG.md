@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare shared reveal steps and pending inline marks in flashcard previews](https://github.com/siyuan-note/siyuan/issues/22278)
 * [Declare per-model Agent compaction thresholds and the effective threshold in usage and sessions](https://github.com/siyuan-note/siyuan/issues/22267)
 * [Declare tag rename safeguards and scoped pre-reference resolution](https://github.com/siyuan-note/siyuan/issues/22254)
 * [Declare flashcard source markers for grouping consecutive paragraphs](https://github.com/siyuan-note/siyuan/issues/22251)
