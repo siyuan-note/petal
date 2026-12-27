@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare the option to save local shorthands to daily notes by capture date](https://github.com/siyuan-note/siyuan/issues/22314)
 * [Declare the switch to pause Agent capabilities without changing individual selections](https://github.com/siyuan-note/siyuan/issues/22313)
 * [Expose the multi-row layout attribute for tab blocks](https://github.com/siyuan-note/siyuan/issues/22290)
 * [Declare automatic flashcard reading and speech speed settings](https://github.com/siyuan-note/siyuan/issues/22291)
