@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare flashcard source purge previews and confirmed permanent deletion](https://github.com/siyuan-note/siyuan/issues/22365)
 * [Declare the reference-only flashcard scan and missing review state diagnostic](https://github.com/siyuan-note/siyuan/issues/22354)
 * [Declare the default opening mode for flashcard management](https://github.com/siyuan-note/siyuan/issues/22362)
 * [Declare read-only flashcard reference diagnostics in invalid source reports](https://github.com/siyuan-note/siyuan/issues/22354)
