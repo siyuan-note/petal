@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare the default opening mode for flashcard management](https://github.com/siyuan-note/siyuan/issues/22362)
 * [Declare read-only flashcard reference diagnostics in invalid source reports](https://github.com/siyuan-note/siyuan/issues/22354)
 * [Document kernel plugin reloads, storage conflicts, RPC ordering and runtime API changes](https://github.com/siyuan-note/siyuan/pull/22307)
 * [Declare the option to save local shorthands to daily notes by capture date](https://github.com/siyuan-note/siyuan/issues/22314)
