@@ -1,3 +1,4 @@
+import type { TBlobPart } from "./formData";
 import type { TWebSocketReadyState } from "./primitives";
 
 /**
@@ -20,7 +21,7 @@ export interface IWebSocketCloseEvent {
     code: number;
     /** Human-readable reason string supplied by the closing peer. */
     reason: string;
-    /** `true` if no outgoing data was still buffered when the connection closed. */
+    /** `true` for a normal close without a transport error. */
     wasClean: boolean;
 }
 
@@ -103,18 +104,12 @@ export interface IWebSocket {
     /** Called when the connection is established. */
     onopen: ((event: IWebSocketOpenEvent) => void | Promise<void>) | null;
     /**
-     * Called only when the remote peer sends a Close frame, after {@link IWebSocket.onerror}.
-     *
-     * @remarks Not called for a local {@link IWebSocket.close} or an abrupt disconnect.
-     * `readyState` is `2` during the callback and `3` afterwards.
+     * Called once when the connection ends, including local closes and abrupt disconnects.
+     * The state is CLOSED. On failure, {@link IWebSocket.onerror} runs first.
      */
     onclose: ((event: IWebSocketCloseEvent) => void | Promise<void>) | null;
     /**
-     * Called when a connection attempt fails and whenever an established connection terminates,
-     * including clean closes and a local {@link IWebSocket.close}.
-     *
-     * @remarks `error.message` is the kernel's close or transport error text, so a normal closure
-     * also arrives here rather than only in {@link IWebSocket.onclose}.
+     * Called on failure. A normal close only triggers {@link IWebSocket.onclose}.
      */
     onerror: ((event: IWebSocketErrorEvent) => void | Promise<void>) | null;
     /** Called when a ping control frame is received. */
@@ -135,9 +130,9 @@ export interface IWebSocket {
     /**
      * Sends a text or binary data frame to the remote peer.
      *
-     * @param data - UTF-8 string for a text frame; `ArrayBuffer` for a binary frame.
+     * @param data - A string for a text frame or a buffer, array view or blob for a binary frame.
      */
-    send(data: string | ArrayBuffer): Promise<void>;
+    send(data: TBlobPart): Promise<void>;
     /**
      * Sends a ping control frame.
      *
@@ -151,8 +146,7 @@ export interface IWebSocket {
      */
     pong(data?: string): Promise<void>;
     /**
-     * Sends a Close frame and closes the connection immediately, without waiting for the peer's
-     * reply.
+     * Queues a Close frame after previously sent messages.
      *
      * @param code   - WebSocket close code (default `1000` — normal closure); codes below `1000` become `1000`.
      * @param reason - Optional human-readable reason string, truncated to 123 bytes.
