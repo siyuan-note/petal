@@ -30,6 +30,19 @@ BigInt("1");
 clearTimeout(setTimeout((value: string) => value, 0, "value"));
 clearInterval(setInterval(() => {}, 1));
 
+void siyuan.storage.put("state.bin", new Uint8Array([0, 255]));
+void siyuan.storage.put("state.bin", new DataView(new ArrayBuffer(8)));
+void siyuan.storage.put("state.bin", new Blob(["data"]));
+// @ts-expect-error 普通对象应先序列化再写入。
+void siyuan.storage.put("state.json", {count: 1});
+if (URL.canParse("/path", "https://example.org")) {
+    const url = URL.parse("/path", "https://example.org");
+    url?.searchParams.forEach((value, name, params) => console.table([name, value, params.get(name)]));
+}
+console.groupCollapsed("timings");
+console.timeLog("init", 1);
+console.groupEnd();
+
 declare const response: IFetchResponse;
 async function readBody() {
     const chunk = await response.body.getReader().read();

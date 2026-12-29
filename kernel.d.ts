@@ -172,19 +172,14 @@ declare global {
     /**
      * Logs to the kernel log; see {@link IConsole}.
      *
-     * @remarks When the DOM library is also loaded, this keeps the DOM `Console` type, which declares methods
-     * the sandbox does not implement (`table`, `group`, `trace`, etc.); see {@link IConsole} for the real
-     * surface.
+     * @remarks With the DOM library loaded, this keeps the DOM `Console` type.
      */
     var console: typeof globalThis extends { console: infer T; onmessage: any } ? T : IConsole;
     /**
      * Creates a Node.js-compatible `Buffer`; redeclared purely to attach this comment, not because the type
      * itself differs from the ambient `@dop251/types-goja_nodejs-buffer` package's.
      *
-     * @remarks `BufferConstructor` declares a larger surface than the sandbox actually implements; see the
-     * `@remarks` on {@link IDataObject.buffer} for exactly which statics and instance methods are missing or
-     * behave differently. Not part of any web standard, so no DOM-coexistence fallback is needed; `lib.dom.d.ts`
-     * does not declare `Buffer`.
+     * @remarks See {@link IDataObject.buffer} for encoding and slice behavior.
      */
     var Buffer: BufferConstructor;
     /**

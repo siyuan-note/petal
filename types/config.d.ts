@@ -222,6 +222,8 @@ export namespace Config {
         maxCompletionTokens: number;
         /** 工具调用轮数上限；负数归零，0 表示不限制轮数 */
         maxToolCallRounds: number;
+        /** 为 true 时暂停智能体发现和调用所有能力，保留逐项选择和审批设置，不影响 MCP 对外提供。旧配置默认 false。 */
+        capabilitiesDisabled: boolean;
         capabilityPolicy: ICapabilityPolicy;
         skills: {
             userEnabled: string[];
@@ -352,6 +354,10 @@ export namespace Config {
         name: string;
         displayName?: string;
         contextLength?: number;
+        /** Try to compact Agent history above this estimated input token count (1–100000000).
+         * Omit or use 0 for automatic sizing. Cannot postpone window protection or guarantee a usage cap.
+         */
+        compactionThreshold?: number;
     }
 
     /**
@@ -945,6 +951,10 @@ export namespace Config {
          * 是否在输入 `#` 时搜索标签
          */
         hashTagSearch: boolean;
+        /** Only newly entered inline tags are references. Defaults to false. */
+        tagAsRef: boolean;
+        /** 0 prefers global search (default), 1 prefers backlinks. Alt/Option reverses the action. */
+        tagClickMode: number;
     }
 
     /**
@@ -1142,9 +1152,14 @@ export namespace Config {
          */
         shorthandSaveBox: string;
         /**
-         * Shorthand save path
+         * Custom path, preserved and ignored while shorthandDailyNote is enabled.
          */
         shorthandSavePath: string;
+        /**
+         * Append local shorthands by capture date. Only new daily notes use the notebook's daily note template.
+         * Defaults to false. Omitting this setting preserves its value and null resets it to false.
+         */
+        shorthandDailyNote: boolean;
         docCreateSaveBox: string;
         /**
          * Close the secondary confirmation when deleting a document
@@ -1220,8 +1235,16 @@ export namespace Config {
         documentNormalOrder?: string;
         /** 文档树强化练习排序，可选值同 documentNormalOrder，分别记忆上次确认的选择。 */
         documentReinforcementOrder?: string;
-        /** 默认打开方式，0：弹窗，1：页签，2：右侧分屏，3：新窗口 */
+        /** 复习打开方式，0：弹窗，1：页签，2：右侧分屏，3：新窗口 */
         openMode: number;
+        /** 桌面端管理闪卡打开方式，0：弹窗（默认），1：新页签。省略保留原值，null 或越界值恢复默认。 */
+        managementOpenMode: number;
+        /** 本地复习评分按钮大小，0：大（默认），1：中，2：紧凑 */
+        ratingButtonSize: number;
+        /** Automatically read the front during review. Defaults to false. Templates may enable autoplay or disable speech. */
+        autoRead: boolean;
+        /** Local speech speed in percent (50 to 200 in steps of 25). Zero uses the template rate or normal speed. */
+        speechRate: number;
         /**
          * Whether to enable deck card making
          */

@@ -50,15 +50,11 @@ export interface IEventSourceErrorEvent {
  * A kernel-proxied Server-Sent Events connection returned by {@link IClient.event}.
  *
  * @remarks The object is returned in {@link TEventSourceReadyState | CONNECTING} state
- * immediately; the kernel starts the SSE subscription in the background and
- * fires {@link IEventSource.onopen} when the first event arrives, not when the
- * response headers are received.
+ * immediately. The kernel fires {@link IEventSource.onopen} when the server accepts
+ * an event stream. A clean end fires `onclose` and ends the subscription.
  *
- * After a stream read error the kernel fires {@link IEventSource.onclose}, reconnects with
- * exponential backoff, and fires `onopen` again on the next event. Connection failures,
- * including non-200 responses, are retried the same way; {@link IEventSource.onerror} fires
- * only once the retries give up (after about 15 minutes by default). If the server ends the
- * stream cleanly, neither `onclose` nor `onerror` fires and `readyState` becomes `2`.
+ * Connection and read failures fire `onerror`. The state is CONNECTING if a retry is
+ * scheduled and CLOSED otherwise. An interrupted open stream also fires `onclose`.
  * Call {@link IEventSource.close} to cancel the subscription.
  */
 export interface IEventSource {
@@ -66,13 +62,13 @@ export interface IEventSource {
     readonly readyState: TEventSourceReadyState;
     /** The original path passed to {@link IClient.event}, e.g. `"/api/…"`. */
     readonly url: string;
-    /** Called when the first event arrives after connecting or reconnecting. */
+    /** Called when the connection opens or reopens. */
     onopen: ((event: IEventSourceOpenEvent) => void | Promise<void>) | null;
     /** Called when a message is received. */
     onmessage: ((event: IEventSourceMessageEvent) => void | Promise<void>) | null;
-    /** Called when reading the stream fails, before the kernel reconnects. */
+    /** Called when an established stream ends. */
     onclose: ((event: IEventSourceCloseEvent) => void | Promise<void>) | null;
-    /** Called when the subscription ends with an error after the retries give up. */
+    /** Called on connection or stream errors. Check readyState for retry status. */
     onerror: ((event: IEventSourceErrorEvent) => void | Promise<void>) | null;
     /** Cancels the subscription and closes the connection. */
     close(): void;

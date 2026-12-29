@@ -14,7 +14,7 @@ export interface IURLSearchParamsIterator<T> {
  * A mutable collection of URL query parameters, created by {@link IURLSearchParamsConstructor} or read from
  * {@link IURL.searchParams}.
  *
- * @remarks Backed by `github.com/dop251/goja_nodejs/url`. Percent-encoding follows the WHATWG URL Standard's
+ * @remarks Percent-encoding follows the WHATWG URL Standard's
  * `application/x-www-form-urlencoded` serializer, which differs from {@link IURL}'s own percent-encoding (for
  * example `~` is encoded as `%7E` here but not in a `URL` path or query written directly).
  */
@@ -52,10 +52,9 @@ export interface IURLSearchParams {
     /**
      * Calls `callback` once per entry, in order.
      *
-     * @remarks Unlike the WHATWG Standard, `thisArg` is not supported; `callback` is always invoked with
-     * `this` set to `undefined`.
+     * @param thisArg - Optional receiver for the callback.
      */
-    forEach(callback: (value: string, name: string, searchParams: IURLSearchParams) => void): void;
+    forEach(callback: (value: string, name: string, searchParams: IURLSearchParams) => void, thisArg?: unknown): void;
     /** Serializes all entries as an `application/x-www-form-urlencoded` query string, without a leading `?`. */
     toString(): string;
     [Symbol.iterator](): IURLSearchParamsIterator<[string, string]>;
@@ -86,9 +85,7 @@ export interface IURLSearchParamsConstructor {
 /**
  * A parsed and mutable URL, created by {@link IURLConstructor}.
  *
- * @remarks Backed by `github.com/dop251/goja_nodejs/url`, which wraps Go's `net/url`. Every property below is an
- * accessor on the prototype (not an own property), so `delete someURL.protocol` has no effect but still returns
- * `true`. There is no `createObjectURL`/`revokeObjectURL` and no `canParse` static method.
+ * @remarks Changes to `search` and `searchParams` are reflected in each other.
  */
 export interface IURL {
     /** The whole URL, re-serialized; setting it re-parses the given string and throws `TypeError` if invalid. */
@@ -131,6 +128,10 @@ export interface IURL {
  */
 export interface IURLConstructor {
     readonly prototype: IURL;
+    /** Whether the input resolves to a valid URL. */
+    canParse(input: string | IURL, base?: string | IURL): boolean;
+    /** Returns null for invalid input. */
+    parse(input: string | IURL, base?: string | IURL): IURL | null;
     /**
      * @param input - An absolute URL. Throws if it cannot be parsed as one.
      */

@@ -2,8 +2,7 @@
  * An opaque handle to a pending {@link ISetTimeout | setTimeout} callback, accepted by
  * {@link IClearTimeout | clearTimeout}.
  *
- * @remarks Carries no own properties and cannot be constructed directly; only a value returned by `setTimeout`
- * is accepted by `clearTimeout`.
+ * @remarks Any timer clear function accepts this handle.
  */
 export interface ITimeoutHandle {
 }
@@ -12,8 +11,7 @@ export interface ITimeoutHandle {
  * An opaque handle to a pending {@link ISetInterval | setInterval} callback, accepted by
  * {@link IClearInterval | clearInterval}.
  *
- * @remarks Carries no own properties and cannot be constructed directly; only a value returned by `setInterval`
- * is accepted by `clearInterval`.
+ * @remarks Any timer clear function accepts this handle.
  */
 export interface IIntervalHandle {
 }
@@ -22,8 +20,7 @@ export interface IIntervalHandle {
  * An opaque handle to a pending {@link ISetImmediate | setImmediate} callback, accepted by
  * {@link IClearImmediate | clearImmediate}.
  *
- * @remarks Carries no own properties and cannot be constructed directly; only a value returned by `setImmediate`
- * is accepted by `clearImmediate`.
+ * @remarks Any timer clear function accepts this handle.
  */
 export interface IImmediateHandle {
 }
@@ -49,9 +46,7 @@ export type IClearTimeout = (handle: ITimeoutHandle) => void;
  * Schedules `callback` to run repeatedly, at least `delay` milliseconds apart, until cleared.
  *
  * @remarks Same event-loop-driven timing and non-function-callback behavior as {@link ISetTimeout}. `delay` is
- * clamped to a minimum of 1 millisecond when zero or negative. An uncleared interval keeps the plugin's event
- * loop running indefinitely, which can block the plugin from stopping; always clear intervals in
- * `onunload`.
+ * clamped to a minimum of 1 millisecond. Stopping the runtime clears pending timers.
  *
  * @param callback - Invoked with no `this` value (`undefined`), with `args` forwarded as its arguments.
  * @param delay    - Minimum milliseconds between invocations; omitted or non-numeric is treated as `0`, then

@@ -1,3 +1,4 @@
+import type { TBlobPart } from "./formData";
 import type { TBufferSource } from "./crypto";
 import type { TReadableStream } from "./streams";
 
@@ -73,15 +74,13 @@ export interface IResponseString {
 /**
  * A raw-bytes response body with an explicit `Content-Type`.
  *
- * @remarks Written to the response via `c.Data`. `data` accepts a UTF-8
- * string, a Node.js `Buffer`, or an `ArrayBuffer`; the kernel converts all
- * three forms to `[]byte` before writing.
+ * @remarks Strings are encoded as UTF-8. Buffers, array views and blobs supply raw bytes.
  */
 export interface IResponseRawData {
     /** MIME type for the `Content-Type` response header, e.g. `"image/png"`. */
     contentType: string;
     /** Raw response body bytes. */
-    data: string | ArrayBuffer | Buffer;
+    data: TBlobPart | Buffer;
 }
 
 /**

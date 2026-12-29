@@ -1,3 +1,4 @@
+import type { TBlobPart } from "./formData";
 import type { IJSONSchema, TJSONSchemaType } from "./jsonSchema";
 import type { IStorageEntry, IDataObject } from "./primitives";
 import type { IEventMessage, TEventMessage } from "./events";
@@ -30,12 +31,9 @@ export interface IPlugin {
  * Optional lifecycle callbacks invoked by the kernel at state transitions.
  *
  * @remarks Exposed as `siyuan.plugin.lifecycle`. Assign a function to any
- * property to subscribe; the kernel awaits any returned `Promise` before
- * advancing to the next lifecycle stage, with no timeout, so a `Promise` that
- * never settles blocks starting or stopping the plugin. Errors thrown by a hook
- * are logged and do not abort the transition. A callback left unset (`null`) is
- * not invoked, but the kernel still logs it as a hook error whose message ends
- * with `not bound to a function`.
+ * property to subscribe. The kernel awaits returned promises and logs hook errors.
+ * Disabling or replacing a plugin can interrupt startup. A sync or snapshot restore can
+ * start, stop or reload a plugin when its enabled state or runtime files change.
  */
 export interface IPluginLifecycle {
     /**
@@ -51,6 +49,8 @@ export interface IPluginLifecycle {
     /**
      * Called when a running plugin is stopped (e.g. disabled, reloaded, or on a normal kernel
      * shutdown), after the `stop` event and while the plugin is `stopping`.
+     * The hook has 10 seconds to finish and can be skipped if the event loop stays busy
+     * for 5 seconds. Handle storage conflicts during automatic reloads (see {@link IStorage}).
      */
     onunload: (() => void | Promise<void>) | null;
 }
@@ -92,12 +92,8 @@ export interface IEvent {
  * `console` API (`trace` < `debug` < `info` < `warn` < `error`). Output is
  * written to the kernel log file; each line is prefixed with `[plugin:<name>]`.
  *
- * Every method is synchronous and returns `undefined`. Arguments are joined with
- * spaces: strings as-is, `null` and `undefined` as their `String()` form, and every
- * other value serialized as JSON, which logs `NaN`, `±Infinity`, and functions as
- * `null` and falls back to `[object Object]` for a value JSON cannot serialize, such
- * as a circular structure. Each call is written on its own goroutine, so consecutive
- * calls may appear out of order in the log.
+ * Calls return `undefined`. Messages support format specifiers, retain call order and
+ * are limited to 64 KiB each. Objects and errors are formatted for inspection.
  */
 export interface ILogger {
     /** Emits a `TRACE`-level log entry. */
@@ -122,10 +118,15 @@ export interface ILogger {
  * directory, and a path that escapes it rejects with
  * `siyuan.storage: path traversal not allowed`. Forward slashes are accepted on
  * all platforms.
+ *
+ * During automatic unload after sync or snapshot restore, the old instance cannot
+ * overwrite, recreate or remove files changed by that operation. Removing a containing
+ * directory also rejects. Other files remain writable subject to normal workspace
+ * access rules. The replacement instance and ordinary manual stops are unaffected.
  */
 export interface IStorage {
     /**
-     * Reads a file and returns a lazy data accessor.
+     * Waits for earlier changes to this path, then returns a lazy data accessor.
      *
      * @param path - Path relative to the plugin storage directory.
      * @returns A {@link IDataObject} wrapping the file contents.
@@ -133,15 +134,17 @@ export interface IStorage {
      */
     get(path: string): Promise<IDataObject>;
     /**
-     * Creates or overwrites a file with the provided UTF-8 string content.
+     * Creates or overwrites a file with text or binary content.
      *
      * @remarks Missing parent directories are created. Rejects when the kernel is
-     * in read-only mode.
+     * in read-only mode. A later write to the same path can replace a queued write,
+     * in which case both promises settle with the later result. Serialize plain objects
+     * with `JSON.stringify` before saving.
      *
      * @param path    - Path relative to the plugin storage directory.
-     * @param content - UTF-8 encoded content to write.
+     * @param content - A UTF-8 string, buffer, array view or blob.
      */
-    put(path: string, content: string): Promise<void>;
+    put(path: string, content: TBlobPart): Promise<void>;
     /**
      * Deletes a file or recursively removes a directory tree.
      *
@@ -152,7 +155,7 @@ export interface IStorage {
      */
     remove(path: string): Promise<void>;
     /**
-     * Lists the entries in a directory.
+     * Lists the entries in a directory after earlier changes under that directory finish.
      *
      * @param path - Path relative to the plugin storage directory.
      * @returns An array of {@link IStorageEntry} descriptors.
@@ -205,6 +208,9 @@ export type TAgentCapabilityHandler = (input: Record<string, any>) => any | Prom
  * argument, and a missing or `null` value passes no arguments. A handler that throws or
  * rejects produces error `-32603`.
  *
+ * Requests on a WebSocket start in arrival order without waiting for earlier replies.
+ * Match responses by ID. For dependent calls, wait for the earlier response first.
+ *
  * Idle RPC WebSockets do not hold a workspace write lease. Each handler execution,
  * including notifications, obtains its own lease and keeps it until its return value or
  * Promise settles, or the plugin runtime stops. Canceling an HTTP waiter does not release
@@ -236,7 +242,7 @@ export interface IRpc {
      * Sends a JSON-RPC notification to every client connected to this plugin's RPC WebSocket.
      *
      * @remarks HTTP callers and private server WebSocket ports do not receive it. Resolves after
-     * all writes finish.
+     * all writes finish or after 10 seconds. Pending messages may still be delivered.
      *
      * @param method - Notification method name.
      * @param params - Optional notification parameters.

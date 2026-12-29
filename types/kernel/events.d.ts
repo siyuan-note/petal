@@ -1,6 +1,7 @@
 import type { UUID } from "./primitives";
 import type { TAbortSignal } from "./abort";
-import type { TFormData } from "./formData";
+import type { IURLSearchParams } from "./url";
+import type { TBlobPart, TFormData } from "./formData";
 
 /**
  * Options accepted by {@link ISiyuan.fetch}.
@@ -16,9 +17,9 @@ export interface IRequestInit {
      * @remarks A {@link TFormData} is encoded as `multipart/form-data` when {@link IClient.fetch} is
      * called, so later changes to it do not affect the request, and `Content-Type` is set to
      * `multipart/form-data` with the generated boundary unless {@link headers} already sets one.
-     * Values of other types, such as typed arrays and blobs, are ignored and no body is sent.
+     * Array views and blobs send their bytes. URL search parameters send form-encoded text.
      */
-    body?: string | ArrayBuffer | TFormData;
+    body?: TBlobPart | TFormData | IURLSearchParams;
     /**
      * Timeout in milliseconds for connecting and receiving the response headers. Defaults to
      * `60000` when omitted; `0` disables the timeout. Must be a non-negative finite number,
@@ -27,9 +28,8 @@ export interface IRequestInit {
      * @remarks The timer is stopped once the response headers arrive, so reading the body is no
      * longer bounded by it; abort a slow body with {@link signal} instead.
      *
-     * Pending requests are cancelled when the plugin stops, but only after
-     * {@link IPluginLifecycle.onunload} settles, so awaiting a request without a timeout in
-     * `onunload` can block stopping the plugin and a normal kernel shutdown indefinitely.
+     * Pending requests are cancelled when the plugin finishes unloading or reaches
+     * the unload time limit.
      */
     timeout?: number;
     /**

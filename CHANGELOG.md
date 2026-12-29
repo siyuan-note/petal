@@ -2,13 +2,34 @@
 
 ## Unreleased
 
+* [Declare flashcard source purge previews and confirmed permanent deletion](https://github.com/siyuan-note/siyuan/issues/22365)
+* [Declare the reference-only flashcard scan and missing review state diagnostic](https://github.com/siyuan-note/siyuan/issues/22354)
+* [Declare the default opening mode for flashcard management](https://github.com/siyuan-note/siyuan/issues/22362)
+* [Declare read-only flashcard reference diagnostics in invalid source reports](https://github.com/siyuan-note/siyuan/issues/22354)
+* [Document kernel plugin reloads, storage conflicts, RPC ordering and runtime API changes](https://github.com/siyuan-note/siyuan/pull/22307)
+* [Declare the option to save local shorthands to daily notes by capture date](https://github.com/siyuan-note/siyuan/issues/22314)
+* [Declare the switch to pause Agent capabilities without changing individual selections](https://github.com/siyuan-note/siyuan/issues/22313)
+* [Expose the multi-row layout attribute for tab blocks](https://github.com/siyuan-note/siyuan/issues/22290)
+* [Declare automatic flashcard reading and speech speed settings](https://github.com/siyuan-note/siyuan/issues/22291)
+* [Declare shared reveal steps and pending inline marks in flashcard previews](https://github.com/siyuan-note/siyuan/issues/22278)
+* [Declare per-model Agent compaction thresholds and the effective threshold in usage and sessions](https://github.com/siyuan-note/siyuan/issues/22267)
+* [Declare tag rename safeguards and scoped pre-reference resolution](https://github.com/siyuan-note/siyuan/issues/22254)
+* [Declare flashcard source markers for grouping consecutive paragraphs](https://github.com/siyuan-note/siyuan/issues/22251)
+* [Declare tag click preferences, tag references, backlink filters and rename previews](https://github.com/siyuan-note/siyuan/issues/22254)
+* [Declare the flashcard review rating button size preference](https://github.com/siyuan-note/siyuan/issues/22156)
+* [Declare Agent browser call claims and the last committed operation ID](https://github.com/siyuan-note/siyuan/issues/22219)
+* [Declare background Agent runs, live subscriptions and cancellation](https://github.com/siyuan-note/siyuan/issues/22219)
 * [Declare the pre-reference dock, grouped counts and explicit binding to existing blocks](https://github.com/siyuan-note/siyuan/issues/22165)
-* [Declare the sync result for a new snapshot awaiting cloud confirmation](https://github.com/siyuan-note/siyuan/issues/22040)
 * [Declare the editor preference for completing bracketed references to missing documents](https://github.com/siyuan-note/siyuan/issues/22165)
 * [Document read-only Cloud MCP revocation and offline delivery](https://github.com/siyuan-note/siyuan/issues/22167)
 * [Declare SiYuan Cloud MCP status, device approval and revocation](https://github.com/siyuan-note/siyuan/issues/22167)
 * [Describe batched pre-reference suggestions, source context and cross-notebook resolution](https://github.com/siyuan-note/siyuan/issues/22165)
 * [Declare block pre-reference lookup, insertion, and resolution](https://github.com/siyuan-note/siyuan/issues/22165)
+
+## v1.3.1 2026-12-25
+
+* Declare batch deletion of agent sessions and per-session outcomes
+* Report when conflicts block a flashcard session or a migrated daily limit is used pending resolution
 * [Allow automation actions to opt in to updating icons on bound documents and blocks](https://github.com/siyuan-note/siyuan/issues/22212)
 * [Support setting and clearing primary key icons on unbound database entries in automation actions](https://github.com/siyuan-note/siyuan/issues/22212)
 * [Support back and forward navigation in open custom plugin tabs](https://github.com/siyuan-note/siyuan/issues/22202)
@@ -16,6 +37,7 @@
 * [Declare separate desktop and mobile preferences for fixing the pinned document section](https://github.com/siyuan-note/siyuan/issues/22183)
 * [Declare the shortcut to lock all encrypted notebooks](https://github.com/siyuan-note/siyuan/issues/22181)
 * [Declare the last confirmed document tree review mode](https://github.com/siyuan-note/siyuan/issues/22176)
+* [Declare the sync result for pending cloud confirmation](https://github.com/siyuan-note/siyuan/issues/22040)
 * [Declare shortcuts for managing the current flashcard during review](https://github.com/siyuan-note/siyuan/issues/22175)
 * [Declare the mobile workspace selection preference for startup](https://github.com/siyuan-note/siyuan/issues/22076)
 * [Add Swedish to the interface languages and help paths](https://github.com/siyuan-note/siyuan/pull/22153)
@@ -41,7 +63,6 @@
 * [Declare ordered card snapshots for flashcard queries and review set previews](https://github.com/siyuan-note/siyuan/issues/21988)
 * [Declare opt-in mobile bottom sheets for plugin dialogs, confirmations, and inputs](https://github.com/siyuan-note/siyuan/issues/21987)
 * Declare the one-time browser handoff required to complete desktop OIDC sign-in
-
 * [Declare the Manage flashcards shortcut and review undo availability](https://github.com/siyuan-note/siyuan/issues/21980)
 * [Declare startup flashcard source marker lookup and migration status readiness](https://github.com/siyuan-note/siyuan/issues/21934)
 * [Declare how to preview and delete flashcard tags](https://github.com/siyuan-note/siyuan/issues/21972)
