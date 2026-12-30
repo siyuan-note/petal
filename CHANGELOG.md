@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Document sorting backlink documents by filtered reference count](https://github.com/siyuan-note/siyuan/issues/22369)
 * [Declare flashcard source purge previews and confirmed permanent deletion](https://github.com/siyuan-note/siyuan/issues/22365)
 * [Declare the reference-only flashcard scan and missing review state diagnostic](https://github.com/siyuan-note/siyuan/issues/22354)
 * [Declare the default opening mode for flashcard management](https://github.com/siyuan-note/siyuan/issues/22362)
