@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Declare time zone and compact durability options for flashcard statistics and card totals for grouped deck previews](https://github.com/siyuan-note/siyuan/issues/22392)
 * [Declare batch flashcard source removal and permanent deletion previews](https://github.com/siyuan-note/siyuan/issues/22390)
 * [Document sorting backlink documents by filtered reference count](https://github.com/siyuan-note/siyuan/issues/22369)
 * [Declare flashcard source purge previews and confirmed permanent deletion](https://github.com/siyuan-note/siyuan/issues/22365)
