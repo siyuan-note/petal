@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* [Document previewing and permanently deleting an active flashcard source during review](https://github.com/siyuan-note/siyuan/issues/22390)
 * [Declare the read-only database auto-collection scope query](https://github.com/siyuan-note/siyuan/issues/22385)
 * [Declare time zone and compact durability options for flashcard statistics and card totals for grouped deck previews](https://github.com/siyuan-note/siyuan/issues/22392)
 * [Declare batch flashcard source removal and permanent deletion previews](https://github.com/siyuan-note/siyuan/issues/22390)
