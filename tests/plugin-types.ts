@@ -3,6 +3,16 @@ import type {APIPOSTRoutes, AVLayoutTable, AVRenderData, AVTable, AVValueLocatio
 import type {IAVNewItemTemplate} from "../types";
 import type {Files} from "../types/layout/dock/Files";
 
+const collectionScopes: APIPOSTRoutes["/api/av/getAttributeViewCollectionScopes"]["request"] = {};
+const encryptedCollectionScopes: APIPOSTRoutes["/api/av/getAttributeViewCollectionScopes"]["request"] = {encryptedNotebook: "notebook"};
+// @ts-expect-error 加密笔记本 ID 必须是字符串。
+const invalidCollectionScopes: APIPOSTRoutes["/api/av/getAttributeViewCollectionScopes"]["request"] = {encryptedNotebook: 1};
+const collectionScopesResponse: APIPOSTRoutes["/api/av/getAttributeViewCollectionScopes"]["response"] = {
+    code: 0, msg: "", data: [{avID: "av", scopes: [null, {documentDepth: 0, includeSelectedDocuments: false}]}],
+};
+// @ts-expect-error 精简范围不得包含完整规则。
+const invalidCollectionScopeData: APIPOSTRoutes["/api/av/getAttributeViewCollectionScopes"]["response"] = {code: 0, msg: "", data: [{avID: "av", scopes: [{conditions: []}]}]};
+
 const singleTagRemoval: APIPOSTRoutes["/api/tag/removeTagWithCollections"]["request"] = {label: "todo", collections: []};
 const batchTagPreview: APIPOSTRoutes["/api/tag/previewTagRemoval"]["request"] = {labels: ["todo", "done"]};
 const batchTagRemoval: APIPOSTRoutes["/api/tag/removeTagWithCollections"]["request"] = {labels: ["todo", "done"], collections: []};

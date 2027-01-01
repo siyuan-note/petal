@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+* [Declare the read-only database auto-collection scope query](https://github.com/siyuan-note/siyuan/issues/22385)
+* [Declare time zone and compact durability options for flashcard statistics and card totals for grouped deck previews](https://github.com/siyuan-note/siyuan/issues/22392)
+* [Declare batch flashcard source removal and permanent deletion previews](https://github.com/siyuan-note/siyuan/issues/22390)
+* [Document sorting backlink documents by filtered reference count](https://github.com/siyuan-note/siyuan/issues/22369)
 * [Declare flashcard source purge previews and confirmed permanent deletion](https://github.com/siyuan-note/siyuan/issues/22365)
 * [Declare the reference-only flashcard scan and missing review state diagnostic](https://github.com/siyuan-note/siyuan/issues/22354)
 * [Declare the default opening mode for flashcard management](https://github.com/siyuan-note/siyuan/issues/22362)
