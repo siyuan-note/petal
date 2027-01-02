@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* Declare the version and script availability of each installed light and dark theme
 * [Document confirmed permanent deletion of orphaned Anki sources when all their cards have invalid references](https://github.com/siyuan-note/siyuan/issues/22400)
 * [Document previewing and permanently deleting an active flashcard source during review](https://github.com/siyuan-note/siyuan/issues/22390)
 * [Declare the read-only database auto-collection scope query](https://github.com/siyuan-note/siyuan/issues/22385)
